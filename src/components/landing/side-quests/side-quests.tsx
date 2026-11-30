@@ -13,8 +13,8 @@ const PICKS: ThumbPick[] = ["ramz-silver-lattafa", "angham-lattafa", "khamrah-wa
 });
 
 /**
- * Side quests, the last section on the page, after Contact and just above the footer
- * (Ayo, 2026-11-30; the handoff placed it after Selected work). Copy verbatim from
+ * Side quests, after Kind words and just before Contact, so the page still ends on the
+ * call to action (Ayo, 2026-11-30; the handoff placed it after Selected work). Copy verbatim from
  * waande-side-quests-handoff/side-quests-section.html, without the years and the
  * "Live" status line, which Ayo removed. The head uses the home page's own
  * .sec-head and labels (as Selected work does), and the section keeps the site's section

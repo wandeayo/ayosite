@@ -1,6 +1,6 @@
 /* Side quests (home page). Ported from waande-side-quests-handoff/side-quests-section.html.
  * Deliberate differences from the handoff:
- *  - it is the last section, after Contact, and has no years or "Live" status line (Ayo, 2026-11-30);
+ *  - it sits just before Contact, and has no years or "Live" status line (Ayo, 2026-11-30);
  *  - classes carry an sq- prefix: the handoff's .thumb and .cursor collide with home.css;
  *  - the head is the site's .sec-head with labels, like Selected work, and the section keeps
  *    the site's section padding and rule (the handoff padded it 56px / 40px);

@@ -136,9 +136,9 @@ export default function HomePage() {
 
         <KindWords />
 
-        <ContactSection />
-
         <SideQuests />
+
+        <ContactSection />
       </main>
 
       <SiteFooter />
