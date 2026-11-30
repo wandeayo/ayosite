@@ -120,8 +120,6 @@ export default function HomePage() {
           <script dangerouslySetInnerHTML={{ __html: FIT_STAGES_INLINE }} />
         </section>
 
-        <SideQuests />
-
         <section id="about">
           <div className="sec-head">
             <h2 className="label">What I do</h2>
@@ -139,6 +137,8 @@ export default function HomePage() {
         <KindWords />
 
         <ContactSection />
+
+        <SideQuests />
       </main>
 
       <SiteFooter />

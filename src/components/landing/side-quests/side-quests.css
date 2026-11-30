@@ -1,5 +1,6 @@
 /* Side quests (home page). Ported from waande-side-quests-handoff/side-quests-section.html.
  * Deliberate differences from the handoff:
+ *  - it is the last section, after Contact, and has no years or "Live" status line (Ayo, 2026-11-30);
  *  - classes carry an sq- prefix: the handoff's .thumb and .cursor collide with home.css;
  *  - the head is the site's .sec-head with labels, like Selected work, and the section keeps
  *    the site's section padding and rule (the handoff padded it 56px / 40px);
@@ -11,10 +12,8 @@
 .sq-intro{color:var(--muted);margin:0 0 28px;max-width:52ch;font-size:16px;line-height:25.6px}
 .sq-quest{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;color:inherit}
 @media (hover:hover){.sq-quest:hover .sq-arrow{transform:translateX(4px)}}
-.sq-body h3{margin:0;font-size:16px;line-height:25.6px;font-weight:500;letter-spacing:-.01em;display:flex;justify-content:space-between}
-.sq-body h3 span{font:400 12px var(--mono);color:var(--faint)}
-.sq-status{display:flex;align-items:center;gap:8px;margin:2px 0 16px;font:400 12px var(--mono);color:var(--faint)}
-.sq-status i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
+/* margin-bottom stands in for the removed status line's 2px / 16px */
+.sq-body h3{margin:0 0 14px;font-size:16px;line-height:25.6px;font-weight:500;letter-spacing:-.01em}
 .sq-hook{margin:0 0 14px;color:var(--muted);font-size:16px;line-height:25.6px;max-width:36ch}
 .sq-facts{margin:0 0 22px;font:400 12px/18px var(--mono);color:var(--faint)}
 .sq-foot{display:flex;justify-content:space-between;font:400 12px var(--mono);color:var(--faint)}

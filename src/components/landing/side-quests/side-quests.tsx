@@ -13,8 +13,10 @@ const PICKS: ThumbPick[] = ["ramz-silver-lattafa", "angham-lattafa", "khamrah-wa
 });
 
 /**
- * Side quests, between Selected work and What I do. Copy verbatim from
- * waande-side-quests-handoff/side-quests-section.html. The head uses the home page's own
+ * Side quests, the last section on the page, after Contact and just above the footer
+ * (Ayo, 2026-11-30; the handoff placed it after Selected work). Copy verbatim from
+ * waande-side-quests-handoff/side-quests-section.html, without the years and the
+ * "Live" status line, which Ayo removed. The head uses the home page's own
  * .sec-head and labels (as Selected work does), and the section keeps the site's section
  * spacing; class names carry an sq- prefix because .thumb and .cursor are already taken.
  */
@@ -25,7 +27,6 @@ export function SideQuests() {
         <h2 className="label" id="sq-title">
           Side quests
         </h2>
-        <span className="label">2026 –</span>
       </div>
       <p className="sq-intro">
         What I build off the clock: for friends, small shops and my own curiosity. Same standard as client work, smaller stakes.
@@ -34,13 +35,7 @@ export function SideQuests() {
       <a className="sq-quest" href="/side-quests/scents-by-biba">
         <ScentsThumb picks={PICKS} />
         <div className="sq-body">
-          <h3>
-            Scents by Biba <span>2026</span>
-          </h3>
-          <div className="sq-status">
-            <i aria-hidden="true" />
-            Live · scentsbybiba.vercel.app
-          </div>
+          <h3>Scents by Biba</h3>
           <p className="sq-hook">An Instagram-only perfume shop gets a website where buyers describe a scent and order on WhatsApp.</p>
           <p className="sq-facts">545 posts read · 408 perfumes · 1 message per order</p>
           <div className="sq-foot">
