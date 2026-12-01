@@ -15,7 +15,7 @@ import { useEffect, useState } from "react";
  *
  * `home` marks the section being read (aria-current="location") for the two
  * items that live on the home page, Work and Contact. `case` marks Work and
- * `about` marks About as the current page (aria-current="page"). `page` (the 404) marks nothing.
+ * `about` marks About as the current page (aria-current="page"). `page` (the 404 and /side-quests) marks nothing.
  */
 
 type Variant = "home" | "case" | "about" | "page";
