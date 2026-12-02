@@ -23,16 +23,33 @@ type Stage = 0 | 1 | 2 | 3;
  * goes in the bag, the order lands on WhatsApp. Port of the handoff's loop, with the home
  * thumbnails' manners (players.ts): it only runs while on screen and the tab is visible,
  * restarting from the top each time. The server renders the finished frame, which is also
- * what reduced motion and no-JS visitors see.
+ * what reduced motion and no-JS visitors see. While it is on screen it carries `data-on`,
+ * which lets the caret blink (side-quests.css pauses it otherwise).
+ *
+ * `wa={false}` leaves out the WhatsApp bubble. `decorative` hides it from assistive tech, for
+ * when the link around it is the label. `active={false}` holds the loop (and the finished
+ * frame) until the home terminal "opens" the shop.
  */
-export function ScentsThumb({ picks }: { picks: ThumbPick[] }) {
+export function ScentsThumb({
+  picks,
+  wa = true,
+  decorative = false,
+  active = true,
+  className,
+}: {
+  picks: ThumbPick[];
+  wa?: boolean;
+  active?: boolean;
+  decorative?: boolean;
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [text, setText] = useState(PHRASE);
   const [stage, setStage] = useState<Stage>(3);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !active || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let run = 0; // bumping it cancels the loop in flight
     let inView = false;
@@ -60,6 +77,7 @@ export function ScentsThumb({ picks }: { picks: ThumbPick[] }) {
 
     const sync = () => {
       const play = inView && !document.hidden;
+      el.toggleAttribute("data-on", play);
       run++;
       if (play) loop(run);
     };
@@ -72,19 +90,24 @@ export function ScentsThumb({ picks }: { picks: ThumbPick[] }) {
     return () => {
       run++;
       io.disconnect();
+      el.removeAttribute("data-on");
       document.removeEventListener("visibilitychange", sync);
     };
-  }, []);
+  }, [active]);
 
-  const cls = ["sq-thumb", stage >= 1 && "s-results", stage >= 2 && "s-added", stage >= 3 && "s-wa"].filter(Boolean).join(" ");
+  const cls = ["sq-thumb", className, stage >= 1 && "s-results", stage >= 2 && "s-added", stage >= 3 && "s-wa"].filter(Boolean).join(" ");
   const first = picks[0];
 
   return (
     <div
       className={cls}
       ref={ref}
-      role="img"
-      aria-label="Scents by Biba: a buyer describes a scent, adds a perfume to the bag, and the order arrives on WhatsApp, animated"
+      {...(decorative
+        ? { "aria-hidden": true }
+        : {
+            role: "img",
+            "aria-label": "Scents by Biba: a buyer describes a scent, adds a perfume to the bag, and the order arrives on WhatsApp, animated",
+          })}
     >
       <div className="sq-t-bar">
         <span />
@@ -116,6 +139,7 @@ export function ScentsThumb({ picks }: { picks: ThumbPick[] }) {
           </div>
         ))}
       </div>
+      {wa && (
       <div className="sq-t-wa">
         <div className="sq-who">
           Scents by Biba <span>· WhatsApp</span>
@@ -127,6 +151,7 @@ export function ScentsThumb({ picks }: { picks: ThumbPick[] }) {
         <br />
         (I searched for “{PHRASE}”.) <span className="sq-tick">✓✓</span>
       </div>
+      )}
     </div>
   );
 }

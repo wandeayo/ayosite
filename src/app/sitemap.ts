@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly" as const,
       priority: 0.8,
     })),
+    { url: `${LANDING.url}/side-quests`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${LANDING.url}/side-quests/scents-by-biba`, changeFrequency: "yearly", priority: 0.7 },
   ];
 }

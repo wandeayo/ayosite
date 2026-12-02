@@ -1,34 +1,130 @@
-/* Side quests (home page). Ported from waande-side-quests-handoff/side-quests-section.html.
- * Deliberate differences from the handoff:
- *  - it sits just before Contact, and has no years or "Live" status line (Ayo, 2026-11-30);
- *  - classes carry an sq- prefix: the handoff's .thumb and .cursor collide with home.css;
- *  - the head is the site's .sec-head with labels, like Selected work, and the section keeps
- *    the site's section padding and rule (the handoff padded it 56px / 40px);
- *  - the Scents colours are scoped to the thumbnail instead of :root;
- *  - the arrow's hover nudge is gated to (hover:hover), as on the project cards;
- *  - reduced motion: home.css stops the caret and cursor blinking, and the loop doesn't run. */
+/* Side quests: the home page's terminal + preview window and the /side-quests page.
+ * The home section follows ~/Downloads/side-quests-preview.html (2026-12-02); it replaced a
+ * contact-sheet grid, which first replaced the waande-side-quests-handoff port.
+ * Deliberate differences from the preview:
+ *  - the site's tokens, fonts, .sec-head, .label, .mono, section spacing and focus ring
+ *    replace the preview's own; classes carry an sq- prefix (.win, .thumb, .cursor are taken);
+ *    the error red is new, so it is scoped here as --sq-err with the preview's two values
+ *    (the terminal's error line and the editor's tags);
+ *  - the preview pane shows the existing animated thumbnail with real product photos, not
+ *    the preview's drawn bottles; the Scents colours are scoped to it, not :root;
+ *  - hover lifts and nudges are gated to (hover:hover), as on the project cards; the pane's
+ *    focus ring is inset, because the window clips anything outside it;
+ *  - the page's entry titles are h2s (the preview skips from h1 to h3) and its label has no
+ *    year, as on the home section (Ayo, 2026-11-30);
+ *  - /side-quests' 02 is the preview's code editor (.ed), not the dashed placeholder;
+ *  - cursors, carets and the editor's status dot only blink under [data-on] (on screen); reduced motion stops every
+ *    animation and transition in home.css, and the session starts finished. */
 
+.sq,.sq-ed{--sq-err:#c4372f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.sq,.sq-ed){--sq-err:#ff8a7a}}
+:root[data-theme="dark"] :is(.sq,.sq-ed){--sq-err:#ff8a7a}
 .sq .sec-head{margin-bottom:10px}
 .sq-intro{color:var(--muted);margin:0 0 28px;max-width:52ch;font-size:16px;line-height:25.6px}
-.sq-quest{display:grid;grid-template-columns:1.05fr 1fr;gap:32px;align-items:center;color:inherit}
-@media (hover:hover){.sq-quest:hover .sq-arrow{transform:translateX(4px)}}
-/* margin-bottom stands in for the removed status line's 2px / 16px */
-.sq-body h3{margin:0 0 14px;font-size:16px;line-height:25.6px;font-weight:500;letter-spacing:-.01em}
-.sq-hook{margin:0 0 14px;color:var(--muted);font-size:16px;line-height:25.6px;max-width:36ch}
-.sq-facts{margin:0 0 22px;font:400 12px/18px var(--mono);color:var(--faint)}
-.sq-foot{display:flex;justify-content:space-between;font:400 12px var(--mono);color:var(--faint)}
-.sq-arrow{display:inline-block;transition:transform .25s;color:var(--fg)}
-.sq-more{margin:28px 0 0;font:400 12px var(--mono);color:var(--faint)}
-.sq-cursor{display:inline-block;width:7px;height:13px;background:var(--faint);vertical-align:-2px;margin-left:4px;animation:sq-blink 1.1s steps(1) infinite}
+
+/* ---------- Home: terminal + preview window ---------- */
+.sq-win{border:1px solid var(--frame-line);border-radius:12px;overflow:hidden;background:var(--surface);box-shadow:var(--frame-shadow)}
+.sq-bar{display:flex;align-items:center;gap:12px;height:40px;padding:0 6px 0 14px;background:var(--chrome);border-bottom:1px solid var(--line);font:400 11.5px var(--mono);color:var(--faint)}
+.sq-dots{display:flex;gap:6px}
+.sq-dots i{width:10px;height:10px;border-radius:50%;background:var(--chrome-dot)}
+.sq-ttl{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sq-skip-slot{min-width:64px;display:flex;justify-content:flex-end}
+.sq-skip{min-height:32px;min-width:64px;padding:0 10px;border:0;border-radius:6px;background:none;color:var(--faint);font:400 11.5px var(--mono);cursor:pointer}
+@media (hover:hover){.sq-skip:hover{color:var(--fg)}}
+.sq-skip:focus-visible{outline-offset:0}
+.sq-panes{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:360px}
+
+.sq-term{padding:18px 20px 22px;font:400 12.5px/1.75 var(--mono);color:var(--fg);border-right:1px solid var(--line)}
+.sq-ln{white-space:pre-wrap}
+.sq-ln:not(.on){opacity:0}
+.sq-ln:focus-within{opacity:1}
+.sq-ps{color:var(--faint)}
+/* typed commands: the whole text is in the DOM; a steps() width reveals it */
+.sq-tx{display:inline-block;vertical-align:bottom;white-space:nowrap;overflow:hidden;width:0}
+.sq-ln.on .sq-tx{width:calc(var(--n) * 1ch)}
+.sq-win[data-phase="playing"] .sq-ln.on .sq-tx{transition:width calc(var(--n) * 38ms) steps(var(--n))}
+.sq-out{color:var(--muted);padding-left:2ch}
+.sq-gap{margin-bottom:6px}
+.sq-term a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+@media (hover:hover){.sq-term a:hover{text-decoration-color:var(--fg)}}
+.sq-dim{color:var(--faint)}
+.sq-ok{color:var(--ok)}
+.sq-err{color:var(--sq-err)}
+.sq-term-cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.2em;background:var(--ok);margin-left:2px;animation:sq-blink 1s steps(1) infinite}
+
+.sq-pane{position:relative;display:block;background:var(--bg);color:inherit}
+.sq-pane:focus-visible{outline-offset:-2px;border-radius:0 0 12px 0}
+.sq-tab{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;font:400 11px var(--mono);color:var(--faint)}
+.sq-idle{position:absolute;inset:0;display:grid;place-items:center;font:400 12px var(--mono);color:var(--faint);transition:opacity .4s}
+.sq-shop{position:absolute;inset:38px 14px 14px;border-radius:8px;overflow:hidden;border:1px solid var(--frame-line);opacity:0;transform:translateY(10px) scale(.98);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.sq-shop .sq-thumb{aspect-ratio:auto;height:100%;border:0;border-radius:0;box-shadow:none}
+.sq-win[data-opened] .sq-shop{opacity:1;transform:none}
+.sq-win[data-opened] .sq-idle{opacity:0}
+@media (hover:hover){.sq-win[data-opened] .sq-pane:hover .sq-shop{transform:translateY(-2px)}}
+/* Before the first play, hide the server's finished frame (no-JS undoes this in a <noscript>) */
+@media (prefers-reduced-motion:no-preference){
+  .sq-win[data-phase="init"] .sq-ln{opacity:0}
+  .sq-win[data-phase="init"] .sq-shop{opacity:0;transform:translateY(10px) scale(.98)}
+  .sq-win[data-phase="init"] .sq-idle{opacity:1}
+}
+
+@media (max-width:640px){
+  .sq-panes{grid-template-columns:1fr;min-height:0}
+  .sq-term{border-right:0;border-bottom:1px solid var(--line);font-size:12px;padding:16px}
+  .sq-pane{height:320px}
+}
+
+/* Side quest 02 on /side-quests: a code editor mid-build */
+.sq-tile{position:relative;border-radius:12px;overflow:hidden}
+.sq-ed{aspect-ratio:4/3;display:flex;flex-direction:column;border:1px solid var(--frame-line);box-shadow:var(--frame-shadow);background:var(--surface);color:var(--fg);font:400 12px/1.7 var(--mono)}
+.sq-ed-tabs{display:flex;align-items:center;gap:12px;height:34px;flex:none;padding:0 12px;background:var(--chrome);border-bottom:1px solid var(--line);font-size:11px;color:var(--faint)}
+.sq-ed-tabs b{font-weight:400;color:var(--fg);padding:8px 0;border-bottom:1px solid var(--fg)}
+.sq-ed-body{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:12px 14px 0;overflow:hidden}
+.sq-ed-num{color:var(--faint);opacity:.6;text-align:right;white-space:pre;user-select:none}
+.sq-ed-code{margin:0;font:inherit;white-space:pre;overflow:hidden}
+.sq-k{color:var(--accent)}
+.sq-s{color:var(--ok)}
+.sq-g{color:var(--sq-err)}
+.sq-c{color:var(--faint)}
+.sq-ed-cur{display:inline-block;width:.55em;height:1.15em;vertical-align:-.22em;background:var(--fg);opacity:.75;animation:sq-blink 1s steps(1) infinite}
+.sq-ed-st{display:flex;justify-content:space-between;align-items:center;gap:10px;height:28px;flex:none;padding:0 12px;border-top:1px solid var(--line);font-size:10.5px;color:var(--faint);white-space:nowrap}
+.sq-ed-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px;animation:sq-blink 1.6s steps(1) infinite}
+
+.sq-line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 16px;margin-top:20px;color:var(--faint)}
+.sq-all{color:var(--fg);display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.sq-all span,.sq-q-meta a span{display:inline-block;transition:transform .25s}
+@media (hover:hover){.sq-all:hover span,.sq-q-meta a:hover span{transform:translateX(4px)}}
+
+/* ---------- /side-quests ---------- */
+.sq-list{display:grid;gap:56px;margin:8px 0 72px}
+.sq-q{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
+.sq-q-link{display:block;border-radius:12px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.sq-q-link:hover{transform:translateY(-3px)}}
+.sq-q-link:focus-visible{outline-offset:4px;border-radius:12px}
+.sq-q .label{margin:0}
+.sq-q h2{margin:10px 0 0;font-size:19px;line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.sq-q-hook{color:var(--muted);font-size:16px;line-height:25.6px;margin:10px 0 18px;max-width:40ch}
+.sq-rows{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:14px;color:var(--muted)}
+.sq-rows dt{font:400 12px/22.4px var(--mono);color:var(--faint)}
+.sq-rows dd{margin:0}
+.sq-q-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:var(--faint)}
+.sq-q-meta a{color:var(--fg);padding-block:12px;margin-block:-12px}
+.sq-q-next h2{color:var(--muted)}
+@media (max-width:640px){
+  .sq-list{gap:44px}
+  .sq-q{grid-template-columns:1fr;gap:20px}
+  .sq-ed{aspect-ratio:auto;height:230px;font-size:11.5px}
+}
+
+/* Blinking only while on screen ([data-on] comes from the terminal, ScentsThumb and the editor) */
 @keyframes sq-blink{50%{opacity:0}}
-@media (max-width:720px){.sq-quest{grid-template-columns:1fr;gap:18px}}
 
 /* Animated thumbnail: the whole product in eight seconds */
 .sq-thumb{
   --s-ivory:#f7f2ea;--s-porc:#fffdf9;--s-noir:#15110e;--s-ink:#1c1612;--s-soft:#6a5d52;--s-gold-d:#8c6a2e;--s-line:#dccfbd;--s-wa:#d9fdd3;
   --s-serif:var(--font-cormorant),"Cormorant Garamond",Georgia,serif;
-  --s-sans:var(--font-jost),var(--font-jost-ext),"Jost",ui-sans-serif,system-ui,sans-serif;
-  position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--s-ivory);border:1px solid var(--frame-line);box-shadow:var(--frame-shadow);color:var(--s-ink);font-family:var(--s-sans);isolation:isolate}
+  --s-sans:var(--font-jost),var(--font-jost-ext),"Jost",ui-sans-serif,system-ui,sans-serif}
+.sq-thumb{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--s-ivory);border:1px solid var(--frame-line);box-shadow:var(--frame-shadow);color:var(--s-ink);font-family:var(--s-sans);isolation:isolate}
 .sq-t-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 8px}
 .sq-t-word{font:500 15px/1 var(--s-serif);letter-spacing:.32em}
 .sq-t-word small{display:block;font:italic 500 10px var(--s-serif);letter-spacing:0;color:var(--s-gold-d);text-align:center;margin-top:2px}
@@ -57,3 +153,7 @@
 .sq-thumb.s-results .sq-t-tile:nth-child(3){transition-delay:.16s}
 .sq-thumb.s-added .sq-t-bag b{transform:scale(1)}
 .sq-thumb.s-wa .sq-t-wa{opacity:1;transform:none}
+
+/* Last, so the animation shorthands above don't reset it: blink only while on screen */
+.sq-caret,.sq-term-cur,.sq-ed-cur,.sq-ed-dot{animation-play-state:paused}
+[data-on] .sq-caret,[data-on] .sq-term-cur,[data-on] .sq-ed-cur,[data-on] .sq-ed-dot{animation-play-state:running}

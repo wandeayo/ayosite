@@ -77,8 +77,8 @@ export function ScentsCase() {
       {/* header and footer stay outside main, as the banner and contentinfo landmarks */}
       <main className="sb">
         <div className="sb-top">
-          <a className="sb-back" href="/#side-quests">
-            ← All work
+          <a className="sb-back" href="/side-quests">
+            ← All side quests
           </a>
           <span className="label">{SCENTS.label}</span>
           <h1>{SCENTS.h1}</h1>
