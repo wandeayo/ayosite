@@ -26,17 +26,20 @@ type Stage = 0 | 1 | 2 | 3;
  * what reduced motion and no-JS visitors see. While it is on screen it carries `data-on`,
  * which lets the caret blink (side-quests.css pauses it otherwise).
  *
- * `wa={false}` leaves out the WhatsApp bubble (the home contact sheet shows it in its own
- * tile). `decorative` hides it from assistive tech, for when the link around it is the label.
+ * `wa={false}` leaves out the WhatsApp bubble. `decorative` hides it from assistive tech, for
+ * when the link around it is the label. `active={false}` holds the loop (and the finished
+ * frame) until the home terminal "opens" the shop.
  */
 export function ScentsThumb({
   picks,
   wa = true,
   decorative = false,
+  active = true,
   className,
 }: {
   picks: ThumbPick[];
   wa?: boolean;
+  active?: boolean;
   decorative?: boolean;
   className?: string;
 }) {
@@ -46,7 +49,7 @@ export function ScentsThumb({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || !active || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let run = 0; // bumping it cancels the loop in flight
     let inView = false;
@@ -87,9 +90,10 @@ export function ScentsThumb({
     return () => {
       run++;
       io.disconnect();
+      el.removeAttribute("data-on");
       document.removeEventListener("visibilitychange", sync);
     };
-  }, []);
+  }, [active]);
 
   const cls = ["sq-thumb", className, stage >= 1 && "s-results", stage >= 2 && "s-added", stage >= 3 && "s-wa"].filter(Boolean).join(" ");
   const first = picks[0];

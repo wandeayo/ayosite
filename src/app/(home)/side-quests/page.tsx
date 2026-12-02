@@ -5,9 +5,9 @@ import { ContactSection, SiteFooter, SiteHeader } from "@/components/landing/chr
 import { DEFAULT_OG_IMAGE, DEFAULT_TWITTER_IMAGE, LANDING, PERSON_ID, WEBSITE_ID } from "@/components/landing/content";
 import { FloatingNav } from "@/components/landing/floating-nav";
 import { JsonLd } from "@/components/landing/json-ld";
-import { OnScreen } from "@/components/landing/side-quests/on-screen";
+import { CodeEditorTile } from "@/components/landing/side-quests/code-editor";
 import { ScentsThumb } from "@/components/landing/side-quests/scents-thumb";
-import { NextTile, SCENTS_FONTS, SCENTS_PICKS } from "@/components/landing/side-quests/side-quests";
+import { SCENTS_FONTS, SCENTS_PICKS } from "@/components/landing/side-quests/side-quests";
 
 import "@/components/case/case.css";
 
@@ -107,9 +107,7 @@ export default function SideQuestsPage() {
           </article>
 
           <article className="sq-q sq-q-next" aria-labelledby="sq-next">
-            <OnScreen>
-              <NextTile />
-            </OnScreen>
+            <CodeEditorTile />
             <div>
               <p className="label">02</p>
               <h2 id="sq-next">The next one is in progress</h2>
